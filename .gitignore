@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+# Device dumps and private research material must stay outside the repository.
+*.bin
+*.oob
+*.so
+*.log
+*.tar.gz
+*.zip
