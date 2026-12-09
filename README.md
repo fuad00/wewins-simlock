@@ -1,4 +1,4 @@
-# WeWins MF25 — калькулятор кода SIMLOCK
+# WeWins SIMLOCK — калькулятор кода разблокировки
 
 **English documentation: [Read this guide in English](README.en.md).**
 

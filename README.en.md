@@ -1,4 +1,4 @@
-# WeWins MF25 — SIMLOCK code calculator
+# WeWins SIMLOCK — network unlock code calculator
 
 **Русская версия: [Читать инструкцию на русском](README.md).**
 
