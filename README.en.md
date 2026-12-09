@@ -6,6 +6,36 @@ An offline Python calculator for the eight-digit NCK code used by the examined *
 
 **Verified by the owner on one device:** the router accepted the calculated code and worked with another carrier's SIM after unlocking. This does not establish compatibility with every MF25 or other carriers' firmware.
 
+## Compatibility and earlier implementations
+
+Updated December 10, 2026. This algorithm is not exclusive to the MF25. Compatibility is tracked by **model + carrier + firmware**, not by chipset name.
+
+| Device | Firmware / WebUI / HW | Evidence | Status |
+| --- | --- | --- | --- |
+| WeWins MF25 / Azercell | B06 / W06 / M01 (`Mobile.Router.*`) | `libwewins.so` analysis; owner confirmed code acceptance and operation with another SIM | Tested by this project on one unit |
+| Megafon MM200-1 USB Wi-Fi | B02 / W01 / M01 (`Mobile.Router.*`) | [Owner report #131](https://4pda.to/forum/index.php?showtopic=1054214&view=findpost&p=143753771), earlier calculator using the same formula | External report of code acceptance; report author did not test internet access |
+| Megafon M150-4, MR150-6, MR150-7, MR150-11, SW08 | Unknown | [Mention of another calculator covering these models](https://4pda.to/forum/index.php?showtopic=1054214&view=findpost&p=143025777) | Research candidates; compatibility with our formula is unconfirmed |
+| Other carriers, firmware and WeWins devices; ZTE MF25 | Unknown | Insufficient evidence | Untested |
+
+**A shared SIMLOCK algorithm does not imply interchangeable firmware, dumps or loaders.** Do not transfer flashing instructions between models.
+
+### Existing project
+
+[SachaTending/megafon_m200-1_expreriments](https://github.com/SachaTending/megafon_m200-1_expreriments) already provides a Python calculator for the MM200-1. The [reviewed `keygen.py` revision](https://github.com/SachaTending/megafon_m200-1_expreriments/blob/765a2802da16a29820d4a87277531fa4f59f4ed3/keygen.py) was published on March 1, 2025; the project is licensed under GPL-3.0. Its author sasasabaev679 [introduced it in 4PDA post #71](https://4pda.to/forum/index.php?showtopic=1054214&view=findpost&p=135586114). Success reports include [#72](https://4pda.to/forum/index.php?showtopic=1054214&view=findpost&p=135625263) and [#76](https://4pda.to/forum/index.php?showtopic=1054214&view=findpost&p=136277610).
+
+Our implementation was independently written from MF25 firmware analysis; the earlier implementation was discovered afterwards. We do not claim to have discovered the formula first. No GPL source has been incorporated into this MIT repository. Its functions were checked separately locally: outputs matched on 10,003 synthetic inputs, and its division routine matched `divmod(total, 10)` for every possible sum, 0…72. This establishes computational equivalence, not additional hardware testing.
+
+[USER@555's post #129](https://4pda.to/forum/index.php?showtopic=1054214&view=findpost&p=143026839), dated April 20, 2026, attaches `keygen.zip` and says it includes C source. The C code supplied by this project's owner uses the same table and windows; its manual division computes `% 10`. The archive was not independently inspected and its executables were not run. The nearby model list refers to a different calculator and cannot automatically be applied to ours.
+
+### Expanding device coverage
+
+1. Record the exact model, manufacturer, carrier, firmware, WebUI and hardware versions. A shared `Mobile.Router.*` label, Qualcomm MDM9207 chipset or `libwewins.so` filename is only a research lead.
+2. If firmware is lawfully available, inspect both code generation and the actual NCK verification path: IMEI input, substitution table, eight windows, modulo 10 and any extra parameters. A matching table alone is insufficient.
+3. Compare against an already known working code, or report acceptance on your own device. Record network registration and internet access separately. Do not repeat a rejected code.
+4. Open an Issue using the compatibility template. Do not publicly include full IMEIs, NCKs, serial numbers, passwords or firmware dumps. Use synthetic inputs for algorithm examples.
+
+The maximum supported model count is currently unknown: different firmware can change the formula. Evidence currently consists of our MF25 test and external MM200-1 reports; the other listed models remain candidates.
+
 ## Verified configuration
 
 | Parameter | Value |
